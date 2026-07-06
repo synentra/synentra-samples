@@ -1,0 +1,43 @@
+{
+    "realm": "synentra",
+    "enabled": true,
+    "clients": [
+      {
+        "clientId": "synentra-gateway",
+        "enabled": true,
+        "protocol": "openid-connect",
+        "publicClient": false,
+        "directAccessGrantsEnabled": true,
+        "serviceAccountsEnabled": true,
+        "standardFlowEnabled": false,
+        "redirectUris": ["http://localhost:7080/*"],
+        "webOrigins": ["*"],
+        "secret": "synentra-secret"
+      }
+    ],
+    "roles": {
+      "realm": [
+        { "name": "agent_user" },
+        { "name": "agent_admin" },
+        { "name": "agent_data_analyst" }
+      ]
+    },
+    "users": [
+      {
+        "username": "agent-001",
+        "enabled": true,
+        "firstName": "Test",
+        "lastName": "Agent",
+        "email": "agent001@synentra.io",
+        "emailVerified": true,
+        "credentials": [
+          {
+            "type": "password",
+            "value": "agent001pass",
+            "temporary": false
+          }
+        ],
+        "realmRoles": ["agent_user"]
+      }
+    ]
+  }
