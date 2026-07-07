@@ -1,0 +1,33 @@
+services:
+  seq:
+    image: datalust/seq:latest
+    container_name: synentra-seq
+    environment:
+      ACCEPT_EULA: "Y"
+      SEQ_FIRSTRUN_ADMINPASSWORD: "ChangeMe123!"
+    ports:
+      - "8081:80"
+      - "5341:5341"
+    volumes:
+      - seq-data:/data
+    networks:
+      - synentra-network
+
+  synentra:
+    image: ghcr.io/synentra/synentra:latest
+    container_name: synentra
+    ports:
+      - "7080:7080"
+    volumes:
+      - ./appsettings.json:/app/appsettings.json:ro
+    depends_on:
+      - seq
+    networks:
+      - synentra-network
+
+networks:
+  synentra-network:
+    driver: bridge
+
+volumes:
+  seq-data:
