@@ -1,0 +1,38 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: synentra-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - synentra-network
+
+  redisinsight:
+    image: redis/redisinsight:latest
+    ports:
+      - "5540:5540"
+    networks:
+      - synentra-network
+
+  synentra:
+    image: ghcr.io/synentra/synentra:latest
+    container_name: synentra
+    ports:
+      - "7080:7080"
+    volumes:
+      - ./appsettings.json:/app/appsettings.json:ro
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    depends_on:
+      - redis
+    networks:
+      - synentra-network
+
+networks:
+  synentra-network:
+    driver: bridge
+
+volumes:
+  redis-data:
