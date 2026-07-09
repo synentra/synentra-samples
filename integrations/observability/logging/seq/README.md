@@ -4,4 +4,4 @@ This example shows how to integrate **Synentra** with **Seq** for logging.
 
 For the complete step-by-step guide, visit:
 
-👉 https://synentra.io/docs/integrations/logging/seq
+👉 https://synentra.io/docs/integrations/observability/logging/seq

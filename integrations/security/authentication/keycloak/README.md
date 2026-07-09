@@ -4,4 +4,4 @@ This example shows how to integrate **Synentra** with **Keycloak** for agent aut
 
 For the complete step-by-step guide, visit:
 
-👉 https://synentra.io/docs/integrations/authentication/keycloak
+👉 https://synentra.io/docs/integrations/security/authentication/keycloak
