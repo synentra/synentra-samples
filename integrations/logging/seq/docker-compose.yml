@@ -20,6 +20,8 @@ services:
       - "7080:7080"
     volumes:
       - ./appsettings.json:/app/appsettings.json:ro
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
     depends_on:
       - seq
     networks:
