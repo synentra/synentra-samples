@@ -1,0 +1,3 @@
+# Logging for Synentra
+
+Learn how to configure and integrate logging in Synentra to capture application events, monitor system behavior, and simplify troubleshooting. This section covers supported logging integrations, configuration guidance, and best practices for implementing consistent, production-ready logging across your Synentra applications.
